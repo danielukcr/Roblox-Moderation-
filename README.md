@@ -147,7 +147,7 @@
       const reason = document.getElementById("reason").value.trim();
       const status = document.getElementById("status");
 
-      const webhook = "PASTE_YOUR_NEW_WEBHOOK_HERE";
+      const webhook = "https://discord.com/api/webhooks/1481192077130858520/IIoKN1UweCxmTwKPeAVhaMHUWOoGsHa0jnqgnW4MYl252p0HnB5AQuDLQiZtP-5bEqPD";
 
       if (!robloxUser || !robloxId || !type || !reason) {
         status.textContent = "Please fill in all fields.";
