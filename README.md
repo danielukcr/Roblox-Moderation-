@@ -1,163 +1,199 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Roblox Log Sender</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox Log Sender</title>
 
-<style>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body{
-    font-family: Arial, sans-serif;
-    margin:0;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url("background.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      position: relative;
+    }
 
-    background-image: url("https://chatgpt.com/backend-api/estuary/content?id=file_00000000e7f47243b639165d02db10a8&ts=492559&p=fs&cid=1&sig=b50fdde7c0a383c45e76b92134fc47b50c80e512d8f8d3f71010e91bedbd81a9&v=0");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10, 15, 30, 0.72),
+        rgba(20, 20, 20, 0.58)
+      );
+      backdrop-filter: blur(4px);
+    }
 
-/* dark overlay so the form is readable */
-body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    background: rgba(0,0,0,0.55);
-    backdrop-filter: blur(4px);
-}
+    .box {
+      position: relative;
+      z-index: 1;
+      width: 420px;
+      max-width: 92%;
+      padding: 28px;
+      border-radius: 18px;
+      background: rgba(18, 18, 18, 0.72);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: white;
+    }
 
-/* main form container */
-.box{
-    position:relative;
-    background: rgba(20,20,20,0.75);
-    backdrop-filter: blur(12px);
-    padding:28px;
-    width:380px;
-    border-radius:16px;
-    box-shadow:0 20px 45px rgba(0,0,0,0.6);
-    color:white;
-}
+    h2 {
+      text-align: center;
+      margin: 0 0 18px 0;
+      font-size: 26px;
+      font-weight: bold;
+    }
 
-h2{
-    text-align:center;
-    margin-top:0;
-    margin-bottom:10px;
-}
+    .subtitle {
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
 
-label{
-    display:block;
-    margin-top:12px;
-    font-size:14px;
-}
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
 
-input, textarea{
-    width:100%;
-    padding:10px;
-    margin-top:5px;
-    border:none;
-    border-radius:8px;
-    font-size:14px;
-}
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+    }
 
-textarea{
-    resize:vertical;
-    min-height:70px;
-}
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
 
-button{
-    width:100%;
-    margin-top:18px;
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    background:#3b82f6;
-    color:white;
-    font-size:15px;
-    cursor:pointer;
-    transition:0.2s;
-}
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
 
-button:hover{
-    background:#2563eb;
-    transform:scale(1.03);
-}
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
 
-#status{
-    text-align:center;
-    margin-top:10px;
-    font-size:14px;
-}
-
-</style>
+    #status {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: white;
+    }
+  </style>
 </head>
-
 <body>
+  <div class="box">
+    <h2>Roblox Moderation</h2>
+    <div class="subtitle">Send moderation logs to Discord</div>
 
-<div class="box">
+    <label for="robloxUser">Roblox User</label>
+    <input id="robloxUser" type="text" placeholder="Enter username" />
 
-<h2>Roblox Log Sender</h2>
+    <label for="robloxId">Roblox ID</label>
+    <input id="robloxId" type="text" placeholder="Enter user ID" />
 
-<label>Roblox User</label>
-<input id="robloxUser" placeholder="Username">
+    <label for="type">Type</label>
+    <input id="type" type="text" placeholder="Ban / Kick / Warn / Mute" />
 
-<label>Roblox ID</label>
-<input id="robloxId" placeholder="User ID">
+    <label for="reason">Reason</label>
+    <textarea id="reason" placeholder="Enter reason here"></textarea>
 
-<label>Reason</label>
-<textarea id="reason" placeholder="Reason for action"></textarea>
+    <button onclick="sendLog()">Send Log</button>
 
-<label>Type</label>
-<input id="type" placeholder="Ban / Kick / Warn">
+    <div id="status"></div>
+  </div>
 
-<button onclick="sendLog()">Send Log</button>
+  <script>
+    async function sendLog() {
+      const robloxUser = document.getElementById("robloxUser").value.trim();
+      const robloxId = document.getElementById("robloxId").value.trim();
+      const type = document.getElementById("type").value.trim();
+      const reason = document.getElementById("reason").value.trim();
+      const status = document.getElementById("status");
 
-<p id="status"></p>
+      const webhook = "PASTE_YOUR_NEW_WEBHOOK_HERE";
 
-</div>
+      if (!robloxUser || !robloxId || !type || !reason) {
+        status.textContent = "Please fill in all fields.";
+        return;
+      }
 
-<script>
+      const payload = {
+        username: "Roblox Logs",
+        embeds: [
+          {
+            title: "Roblox Moderation Log",
+            color: 3447003,
+            fields: [
+              { name: "Roblox User", value: robloxUser, inline: true },
+              { name: "Roblox ID", value: robloxId, inline: true },
+              { name: "Type", value: type, inline: true },
+              { name: "Reason", value: reason, inline: false }
+            ],
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
 
-async function sendLog(){
+      try {
+        const response = await fetch(webhook, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
 
-const robloxUser = document.getElementById("robloxUser").value;
-const robloxId = document.getElementById("robloxId").value;
-const reason = document.getElementById("reason").value;
-const type = document.getElementById("type").value;
-
-const webhook = "PUT_NEW_WEBHOOK_HERE";
-
-const payload = {
-username: "Roblox Logs",
-embeds: [{
-title: "Roblox Moderation Log",
-color: 3447003,
-fields:[
-{name:"Roblox User", value: robloxUser || "N/A", inline:true},
-{name:"Roblox ID", value: robloxId || "N/A", inline:true},
-{name:"Type", value: type || "N/A", inline:true},
-{name:"Reason", value: reason || "No reason provided"}
-],
-timestamp: new Date().toISOString()
-}]
-};
-
-await fetch(webhook,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify(payload)
-});
-
-document.getElementById("status").innerText="Log sent to Discord.";
-}
-
-</script>
-
+        if (response.ok) {
+          status.textContent = "Log sent successfully.";
+          document.getElementById("robloxUser").value = "";
+          document.getElementById("robloxId").value = "";
+          document.getElementById("type").value = "";
+          document.getElementById("reason").value = "";
+        } else {
+          status.textContent = "Failed to send log.";
+        }
+      } catch (error) {
+        status.textContent = "Error sending log.";
+        console.error(error);
+      }
+    }
+  </script>
 </body>
 </html>
-```
